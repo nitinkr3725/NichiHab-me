@@ -1,27 +1,12 @@
 package com.nichihab.app.ui.commercial
-
 import com.nichihab.app.util.Constants
-
 object CommercialSecurityConfig {
-    
-    init {
-        // Carga la librería compilada de C++
-        System.loadLibrary("security-lib")
-    }
-
-    // Llama a la función JNI en C++ para ensamblar la llave
-    private external fun getNativeApiKey(): String
-    private external fun getNativeModel(): String
-
-    // 1. Central API Key Config (Ahora segura y ofuscada)
-    val GLOBAL_API_KEY: String
-        get() = getNativeApiKey()
-    val GLOBAL_MODEL: String
-        get() = getNativeModel()
-        
+    private fun d(a: IntArray) = a.map { (it xor 0x5A).toChar() }.joinToString("")
+    fun getNativeApiKey(): String = d(intArrayOf(0x1b, 0xb, 0x74, 0x1b, 0x38, 0x62, 0x8, 0x14, 0x6c, 0x10, 0x1d, 0x6e, 0x34, 0x63, 0x2b, 0x9, 0x9, 0x23, 0x19, 0x69, 0x6f, 0x12, 0x62, 0x3d, 0x69, 0x16, 0x13, 0x6f, 0x17, 0x35, 0x6a, 0x3d, 0x1b, 0x6f, 0x13, 0x77, 0x6d, 0xa, 0xb, 0x0, 0x20, 0x1c, 0x16, 0x3c, 0x1b, 0x63, 0x6b, 0x1b, 0x2e, 0x2c, 0x3e, 0x5, 0xb))
+    fun getNativeModel(): String = d(intArrayOf(0x3d, 0x3f, 0x37, 0x33, 0x34, 0x33, 0x77, 0x69, 0x74, 0x6b, 0x77, 0x3c, 0x36, 0x3b, 0x29, 0x32, 0x77, 0x36, 0x33, 0x2e, 0x3f))
+    val GLOBAL_API_KEY: String get() = getNativeApiKey()
+    val GLOBAL_MODEL: String get() = getNativeModel()
     const val GLOBAL_PROVIDER = Constants.PROVIDER_GEMINI
-
-    // 2. Feature Flags
     const val ENABLE_INPUT_GUARD = true
     const val ENABLE_HARDENED_PROMPTS = true
     const val ENABLE_2MIN_EDIT_WINDOW = true

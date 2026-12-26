@@ -1,7 +1,9 @@
 package com.nichihab.app.ui.navigation
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.BarChart
@@ -22,6 +24,7 @@ sealed class Screen(
         selectedIcon = Icons.Filled.Home,
         unselectedIcon = Icons.Outlined.Home
     )
+    data object Coach : Screen(route = "coach", title = "Coach", selectedIcon = Icons.Filled.AutoAwesome, unselectedIcon = Icons.Outlined.AutoAwesome)
     data object Stats : Screen(
         route = "stats",
         title = "Stats",
@@ -47,6 +50,6 @@ sealed class Screen(
     data object BlockedApps : Screen(route = "blocked_apps")
 
     companion object {
-        val bottomNavItems = listOf(Home, Stats, Settings)
+        val bottomNavItems = listOf(Home, Coach, Stats, Settings)
     }
 }

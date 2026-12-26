@@ -259,6 +259,7 @@ class NichiHabAccessibilityService : AccessibilityService() {
         val packageChanged = (packageName != currentActivePackage)
         if (packageChanged) currentActivePackage = packageName
 
+        if (ReelsShortsBlocker.checkAndBlock(this, packageName)) return
         if (!isSignificantEvent) return
 
         if (packageName == applicationContext.packageName) {

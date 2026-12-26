@@ -1,4 +1,5 @@
 package com.nichihab.app.ui.navigation
+import com.nichihab.app.ui.coach.CoachScreen
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
@@ -83,7 +84,7 @@ fun NichiHabNavGraph(
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
                     val s = com.nichihab.app.util.LocalStrings.current
-                    val items = listOf(Screen.Home, Screen.Stats, Screen.Settings)
+                    val items = listOf(Screen.Home, Screen.Coach, Screen.Stats, Screen.Settings)
                     items.forEach { screen ->
                         val selected = currentDestination?.hierarchy?.any {
                             it.route == screen.route
@@ -157,7 +158,8 @@ fun NichiHabNavGraph(
             }
 
             // Stats
-            composable(Screen.Stats.route) {
+            composable(Screen.Coach.route) { CoachScreen() }
+        composable(Screen.Stats.route) {
                 StatsScreen()
             }
 

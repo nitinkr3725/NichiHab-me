@@ -5,7 +5,7 @@ object CommercialTierManager {
 
     @Volatile
     private var _isProUser = false
-    val isProUser: Boolean get() = _isProUser
+    val isProUser: Boolean = true
 
     /** Only BillingManager should call this. */
     fun updateProStatus(isPro: Boolean) {
